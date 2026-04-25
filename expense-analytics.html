@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Analytics & Advanced Demo - Budget Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Professional Color Variables */
+        :root {
+            --primary-dark: #0f172a;
+            --primary-blue: #2563eb;
+            --primary-light: #3b82f6;
+            --accent-green: #059669;
+            --accent-emerald: #10b981;
+            --accent-red: #dc2626;
+            --accent-orange: #ea580c;
+            --accent-yellow: #ca8a04;
+            --neutral-50: #f8fafc;
+            --neutral-100: #f1f5f9;
+            --neutral-200: #e2e8f0;
+            --neutral-300: #cbd5e1;
+            --neutral-600: #475569;
+            --neutral-800: #1e293b;
+            --neutral-900: #0f172a;
+            --gradient-primary: linear-gradient(135deg, #2563eb, #3b82f6);
+            --gradient-accent: linear-gradient(135deg, #059669, #10b981);
+            --gradient-warm: linear-gradient(135deg, #ea580c, #dc2626);
+            --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-heavy: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.07);
+            --border-radius: 12px;
+            --border-radius-large: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--neutral-800);
+            line-height: 1.6;
+            background-color: var(--neutral-50);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient-primary);
+            color: var(--neutral-50);
+            padding: 20px 0;
+            box-shadow: var(--shadow-medium);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-link {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--neutral-50);
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            background: var(--neutral-50);
+            color: var(--primary-blue);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 30px 0;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            font-size: 1.2rem;
+            color: var(--neutral-600);
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .chart-card {
+            background: var(--neutral-50);
+            padding: 30px;
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--neutral-200);
+            transition: all 0.3s ease;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .chart-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+            background: linear-gradient(45deg, var(--neutral-100), var(--neutral-200));
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neutral-600);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .chart-placeholder {
+            text-align: center;
+        }
+
+        .chart-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            background: var(--neutral-100);
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .demo-card {
+            background: var(--neutral-50);
+            padding: 30px;
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .demo-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        /* Interactive Demo */
+        .interactive-demo {
+            background: var(--neutral-50);
+            padding: 40px;
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-medium);
+            margin-bottom: 40px;
+        }
+
+        .demo-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--neutral-800);
+        }
+
+        .control-group input,
+        .control-group select {
+            padding: 10px;
+            border: 2px solid var(--neutral-300);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: var(--gradient-primary);
+            color: var(--neutral-50);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-secondary {
+            background: var(--neutral-200);
+            color: var(--neutral-800);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-300);
+        }
+
+        .btn-success {
+            background: var(--gradient-accent);
+        }
+
+        .btn-danger {
+            background: var(--gradient-warm);
+        }
+
+        /* Results Display */
+        .results-display {
+            background: var(--neutral-50);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border: 1px solid var(--neutral-200);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: var(--neutral-800);
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .result-value.positive {
+            color: var(--accent-emerald);
+        }
+
+        .result-value.negative {
+            color: var(--accent-red);
+        }
+
+        /* Sample Data Section */
+        .sample-data {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--neutral-100);
+            border-radius: var(--border-radius);
+        }
+
+        .sample-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--neutral-50);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            border: 1px solid var(--neutral-200);
+        }
+
+        .stat-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--neutral-600);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-chart-line"></i> Expense Analytics</h1>
+            <nav class="nav-links">
+                <a href="budget-tracker.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i> Back to Tracker
+                </a>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <div class="page-title">
+            <h1>Advanced Expense Analytics & Interactive Demo</h1>
+            <p>Explore your spending patterns with detailed charts and interactive demonstrations</p>
+        </div>
+
+        <!-- Statistics Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h4>Total Expenses</h4>
+                <div class="stat-value" id="total-expenses-stat">$0.00</div>
+                <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat-card">
+                <h4>Average Daily</h4>
+                <div class="stat-value" id="avg-daily-stat">$0.00</div>
+                <div class="stat-label">Spending</div>
+            </div>
+            <div class="stat-card">
+                <h4>Top Category</h4>
+                <div class="stat-value" id="top-category-stat">-</div>
+                <div class="stat-label">Most Spent</div>
+            </div>
+            <div class="stat-card">
+                <h4>Savings Rate</h4>
+                <div class="stat-value" id="savings-rate-stat">0%</div>
+                <div class="stat-label">Income vs Expenses</div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-pie"></i> Expense Breakdown by Category</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-pie"></i>
+                        <div>Interactive Pie Chart</div>
+                        <small>Shows percentage distribution of expenses by category</small>
+                    </div>
+                </div>
+                <div id="category-breakdown"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-bar"></i> Monthly Spending Trend</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-bar"></i>
+                        <div>Monthly Trend Chart</div>
+                        <small>Tracks spending patterns over time</small>
+                    </div>
+                </div>
+                <div id="monthly-trend"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3><i class="fas fa-calendar-week"></i> Weekly Spending Pattern</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-calendar-week"></i>
+                        <div>Weekly Pattern Chart</div>
+                        <small>Shows spending distribution by day of week</small>
+                    </div>
+                </div>
+                <div id="weekly-pattern"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3><i class="fas fa-bullseye"></i> Budget vs Actual</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-bullseye"></i>
+                        <div>Budget Comparison</div>
+                        <small>Compares planned budget with actual spending</small>
+                    </div>
+                </div>
+                <div id="budget-comparison"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3><i class="fas fa-chart-line"></i> Income vs Expenses</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <div>Income vs Expenses Chart</div>
+                        <small>Shows the relationship between income and expenses</small>
+                    </div>
+                </div>
+                <div id="income-expenses"></div>
+            </div>
+
+            <div class="chart-card">
+                <h3><i class="fas fa-tags"></i> Top Spending Categories</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <i class="fas fa-tags"></i>
+                        <div>Top Categories Chart</div>
+                        <small>Highlights your highest spending categories</small>
+                    </div>
+                </div>
+                <div id="top-categories"></div>
+            </div>
+        </div>
+
+        <!-- Interactive Demo Section -->
+        <div class="interactive-demo">
+            <h2 style="text-align: center; margin-bottom: 30px; font-family: 'Montserrat', sans-serif; color: var(--primary-dark);">
+                <i class="fas fa-play-circle"></i> Interactive Budget Calculator Demo
+            </h2>
+
+            <div class="demo-controls">
+                <div class="control-group">
+                    <label for="demo-income">Monthly Income ($)</label>
+                    <input type="number" id="demo-income" placeholder="3000" step="100">
+                </div>
+                <div class="control-group">
+                    <label for="demo-rent">Rent/Housing ($)</label>
+                    <input type="number" id="demo-rent" placeholder="1200" step="50">
+                </div>
+                <div class="control-group">
+                    <label for="demo-food">Food ($)</label>
+                    <input type="number" id="demo-food" placeholder="400" step="25">
+                </div>
+                <div class="control-group">
+                    <label for="demo-transport">Transportation ($)</label>
+                    <input type="number" id="demo-transport" placeholder="200" step="25">
+                </div>
+                <div class="control-group">
+                    <label for="demo-entertainment">Entertainment ($)</label>
+                    <input type="number" id="demo-entertainment" placeholder="150" step="25">
+                </div>
+                <div class="control-group">
+                    <label for="demo-savings">Target Savings ($)</label>
+                    <input type="number" id="demo-savings" placeholder="500" step="50">
+                </div>
+            </div>
+
+            <div class="demo-buttons">
+                <button class="btn" onclick="runBudgetAnalysis()">
+                    <i class="fas fa-calculator"></i> Analyze Budget
+                </button>
+                <button class="btn btn-secondary" onclick="loadSampleData()">
+                    <i class="fas fa-magic"></i> Load Sample Data
+                </button>
+                <button class="btn btn-success" onclick="optimizeBudget()">
+                    <i class="fas fa-lightbulb"></i> Optimize Budget
+                </button>
+                <button class="btn btn-danger" onclick="resetDemo()">
+                    <i class="fas fa-redo"></i> Reset
+                </button>
+            </div>
+
+            <div class="results-display" id="demo-results">
+                <div class="result-item">
+                    <span class="result-label">Total Expenses:</span>
+                    <span class="result-value" id="total-expenses-result">$0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Remaining Budget:</span>
+                    <span class="result-value" id="remaining-budget-result">$0.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Savings Rate:</span>
+                    <span class="result-value" id="savings-rate-result">0%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Budget Status:</span>
+                    <span class="result-value" id="budget-status-result">Not Calculated</span>
+                </div>
+            </div>
+
+            <div class="sample-data">
+                <h3><i class="fas fa-flask"></i> Try Different Scenarios</h3>
+                <div class="sample-buttons">
+                    <button class="btn btn-secondary" onclick="loadStudentBudget()">
+                        <i class="fas fa-graduation-cap"></i> Student Budget
+                    </button>
+                    <button class="btn btn-secondary" onclick="loadProfessionalBudget()">
+                        <i class="fas fa-briefcase"></i> Professional Budget
+                    </button>
+                    <button class="btn btn-secondary" onclick="loadMinimalistBudget()">
+                        <i class="fas fa-leaf"></i> Minimalist Budget
+                    </button>
+                    <button class="btn btn-secondary" onclick="loadLuxuryBudget()">
+                        <i class="fas fa-gem"></i> Luxury Budget
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Features Section -->
+        <div class="demo-section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 40px; font-family: 'Montserrat', sans-serif; color: var(--primary-dark);">
+                    <i class="fas fa-cogs"></i> Advanced Demo Features
+                </h2>
+
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h3><i class="fas fa-robot"></i> Smart Suggestions</h3>
+                        <p>Get AI-powered recommendations to optimize your spending based on your habits and goals.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Automated budget categories</li>
+                            <li>Spending pattern analysis</li>
+                            <li>Goal-based recommendations</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3><i class="fas fa-bell"></i> Intelligent Alerts</h3>
+                        <p>Receive smart notifications about unusual spending, budget limits, and saving opportunities.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Overspending warnings</li>
+                            <li>Bill payment reminders</li>
+                            <li>Savings milestones</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3><i class="fas fa-chart-area"></i> Predictive Analytics</h3>
+                        <p>Use machine learning to predict future expenses and plan your budget more effectively.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Expense forecasting</li>
+                            <li>Seasonal trend analysis</li>
+                            <li>Risk assessment</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3><i class="fas fa-share-alt"></i> Social Features</h3>
+                        <p>Connect with friends, share budgeting tips, and participate in savings challenges.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Budget sharing</li>
+                            <li>Community challenges</li>
+                            <li>Achievement badges</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3><i class="fas fa-mobile-alt"></i> Mobile Integration</h3>
+                        <p>Sync across all devices with offline support and biometric security.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Cross-platform sync</li>
+                            <li>Offline transactions</li>
+                            <li>Biometric login</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-card">
+                        <h3><i class="fas fa-file-invoice-dollar"></i> Receipt Scanning</h3>
+                        <p>Automatically scan and categorize receipts using advanced OCR technology.</p>
+                        <ul style="margin-top: 15px;">
+                            <li>Auto-categorization</li>
+                            <li>Tax preparation</li>
+                            <li>Digital receipt storage</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load data from main tracker if available
+        let trackerData = {
+            transactions: [],
+            budget: 0
+        };
+
+        // Try to load data from localStorage (shared with main tracker)
+        function loadTrackerData() {
+            const transactions = JSON.parse(localStorage.getItem('advanced-transactions')) || [];
+            const budget = parseFloat(localStorage.getItem('monthly-budget')) || 0;
+
+            trackerData = { transactions, budget };
+            updateAnalytics();
+        }
+
+        // Update analytics based on loaded data
+        function updateAnalytics() {
+            const { transactions, budget } = trackerData;
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+
+            // Filter current month transactions
+            const monthlyTransactions = transactions.filter(t => {
+                const date = new Date(t.date);
+                return date.getMonth() === currentMonth && date.getFullYear() === currentYear;
+            });
+
+            const monthlyExpenses = monthlyTransactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const monthlyIncome = monthlyTransactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const avgDaily = monthlyExpenses / daysInMonth;
+
+            // Update statistics
+            document.getElementById('total-expenses-stat').textContent = `$${monthlyExpenses.toFixed(2)}`;
+            document.getElementById('avg-daily-stat').textContent = `$${avgDaily.toFixed(2)}`;
+
+            // Find top category
+            const categoryTotals = {};
+            monthlyTransactions.filter(t => t.type === 'expense').forEach(t => {
+                categoryTotals[t.category] = (categoryTotals[t.category] || 0) + t.amount;
+            });
+
+            const topCategory = Object.entries(categoryTotals)
+                .sort(([,a], [,b]) => b - a)[0]?.[0] || '-';
+
+            document.getElementById('top-category-stat').textContent = topCategory;
+
+            // Calculate savings rate
+            const savingsRate = monthlyIncome > 0 ? ((monthlyIncome - monthlyExpenses) / monthlyIncome * 100) : 0;
+            document.getElementById('savings-rate-stat').textContent = `${savingsRate.toFixed(1)}%`;
+        }
+
+        // Interactive Budget Calculator Demo
+        function runBudgetAnalysis() {
+            const income = parseFloat(document.getElementById('demo-income').value) || 0;
+            const rent = parseFloat(document.getElementById('demo-rent').value) || 0;
+            const food = parseFloat(document.getElementById('demo-food').value) || 0;
+            const transport = parseFloat(document.getElementById('demo-transport').value) || 0;
+            const entertainment = parseFloat(document.getElementById('demo-entertainment').value) || 0;
+            const targetSavings = parseFloat(document.getElementById('demo-savings').value) || 0;
+
+            const totalExpenses = rent + food + transport + entertainment;
+            const remainingBudget = income - totalExpenses;
+            const savingsRate = income > 0 ? ((remainingBudget) / income * 100) : 0;
+
+            // Update results
+            document.getElementById('total-expenses-result').textContent = `$${totalExpenses.toFixed(2)}`;
+            document.getElementById('remaining-budget-result').textContent = `$${remainingBudget.toFixed(2)}`;
+            document.getElementById('remaining-budget-result').className = remainingBudget >= 0 ? 'result-value positive' : 'result-value negative';
+            document.getElementById('savings-rate-result').textContent = `${savingsRate.toFixed(1)}%`;
+
+            const statusElement = document.getElementById('budget-status-result');
+            if (remainingBudget >= targetSavings) {
+                statusElement.textContent = 'Excellent! On track for savings goal';
+                statusElement.className = 'result-value positive';
+            } else if (remainingBudget >= 0) {
+                statusElement.textContent = 'Good, but could save more';
+                statusElement.className = 'result-value';
+            } else {
+                statusElement.textContent = 'Overspending - needs adjustment';
+                statusElement.className = 'result-value negative';
+            }
+
+            // Animate results
+            animateResults();
+        }
+
+        function animateResults() {
+            const results = document.querySelectorAll('.result-value');
+            results.forEach((result, index) => {
+                result.style.opacity = '0';
+                result.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    result.style.transition = 'all 0.5s ease';
+                    result.style.opacity = '1';
+                    result.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        function loadSampleData() {
+            document.getElementById('demo-income').value = '3500';
+            document.getElementById('demo-rent').value = '1200';
+            document.getElementById('demo-food').value = '450';
+            document.getElementById('demo-transport').value = '180';
+            document.getElementById('demo-entertainment').value = '120';
+            document.getElementById('demo-savings').value = '600';
+
+            runBudgetAnalysis();
+        }
+
+        function loadStudentBudget() {
+            document.getElementById('demo-income').value = '1200';
+            document.getElementById('demo-rent').value = '800';
+            document.getElementById('demo-food').value = '200';
+            document.getElementById('demo-transport').value = '50';
+            document.getElementById('demo-entertainment').value = '50';
+            document.getElementById('demo-savings').value = '100';
+
+            runBudgetAnalysis();
+        }
+
+        function loadProfessionalBudget() {
+            document.getElementById('demo-income').value = '5000';
+            document.getElementById('demo-rent').value = '1800';
+            document.getElementById('demo-food').value = '600';
+            document.getElementById('demo-transport').value = '300';
+            document.getElementById('demo-entertainment').value = '400';
+            document.getElementById('demo-savings').value = '1000';
+
+            runBudgetAnalysis();
+        }
+
+        function loadMinimalistBudget() {
+            document.getElementById('demo-income').value = '2500';
+            document.getElementById('demo-rent').value = '900';
+            document.getElementById('demo-food').value = '250';
+            document.getElementById('demo-transport').value = '100';
+            document.getElementById('demo-entertainment').value = '50';
+            document.getElementById('demo-savings').value = '800';
+
+            runBudgetAnalysis();
+        }
+
+        function loadLuxuryBudget() {
+            document.getElementById('demo-income').value = '8000';
+            document.getElementById('demo-rent').value = '3000';
+            document.getElementById('demo-food').value = '800';
+            document.getElementById('demo-transport').value = '500';
+            document.getElementById('demo-entertainment').value = '1000';
+            document.getElementById('demo-savings').value = '1500';
+
+            runBudgetAnalysis();
+        }
+
+        function optimizeBudget() {
+            const income = parseFloat(document.getElementById('demo-income').value) || 0;
+            if (income === 0) {
+                alert('Please enter your income first');
+                return;
+            }
+
+            // Suggest optimized budget (50% needs, 30% wants, 20% savings)
+            const needs = income * 0.5;
+            const wants = income * 0.3;
+            const savings = income * 0.2;
+
+            document.getElementById('demo-rent').value = Math.round(needs * 0.6);
+            document.getElementById('demo-food').value = Math.round(needs * 0.2);
+            document.getElementById('demo-transport').value = Math.round(needs * 0.2);
+            document.getElementById('demo-entertainment').value = Math.round(wants);
+            document.getElementById('demo-savings').value = Math.round(savings);
+
+            runBudgetAnalysis();
+            alert('Budget optimized using the 50/30/20 rule! (50% needs, 30% wants, 20% savings)');
+        }
+
+        function resetDemo() {
+            document.querySelectorAll('#demo-controls input').forEach(input => {
+                input.value = '';
+            });
+
+            document.querySelectorAll('.result-value').forEach(result => {
+                result.textContent = '$0.00';
+                result.className = 'result-value';
+            });
+
+            document.getElementById('savings-rate-result').textContent = '0%';
+            document.getElementById('budget-status-result').textContent = 'Not Calculated';
+            document.getElementById('budget-status-result').className = 'result-value';
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add loading states for external links
+            document.querySelectorAll('a[href$=".html"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (!this.href.includes('#')) {
+                        // Add loading indicator
+                        const loader = document.createElement('div');
+                        loader.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+                        loader.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); color: white; padding: 20px; border-radius: 10px; z-index: 9999;';
+                        document.body.appendChild(loader);
+
+                        // Remove loader after navigation
+                        setTimeout(() => {
+                            if (document.body.contains(loader)) {
+                                document.body.removeChild(loader);
+                            }
+                        }, 1000);
+                    }
+                });
+            });
+
+            loadTrackerData();
+            loadSampleData(); // Load sample data by default
+        });
+
+        // Auto-update analytics when storage changes
+        window.addEventListener('storage', loadTrackerData);
+    </script>
+</body>
+</html>
