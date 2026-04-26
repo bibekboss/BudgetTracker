@@ -419,12 +419,12 @@
         <div class="stats-grid">
             <div class="stat-card">
                 <h4>Total Expenses</h4>
-                <div class="stat-value" id="total-expenses-stat">$0.00</div>
+                <div class="stat-value" id="total-expenses-stat">£0.00</div>
                 <div class="stat-label">This Month</div>
             </div>
             <div class="stat-card">
                 <h4>Average Daily</h4>
-                <div class="stat-value" id="avg-daily-stat">$0.00</div>
+                <div class="stat-value" id="avg-daily-stat">£0.00</div>
                 <div class="stat-label">Spending</div>
             </div>
             <div class="stat-card">
@@ -522,27 +522,27 @@
 
             <div class="demo-controls">
                 <div class="control-group">
-                    <label for="demo-income">Monthly Income ($)</label>
+                    <label for="demo-income">Monthly Income (£)</label>
                     <input type="number" id="demo-income" placeholder="3000" step="100">
                 </div>
                 <div class="control-group">
-                    <label for="demo-rent">Rent/Housing ($)</label>
+                    <label for="demo-rent">Rent/Housing (£)</label>
                     <input type="number" id="demo-rent" placeholder="1200" step="50">
                 </div>
                 <div class="control-group">
-                    <label for="demo-food">Food ($)</label>
+                    <label for="demo-food">Food (£)</label>
                     <input type="number" id="demo-food" placeholder="400" step="25">
                 </div>
                 <div class="control-group">
-                    <label for="demo-transport">Transportation ($)</label>
+                    <label for="demo-transport">Transportation (£)</label>
                     <input type="number" id="demo-transport" placeholder="200" step="25">
                 </div>
                 <div class="control-group">
-                    <label for="demo-entertainment">Entertainment ($)</label>
+                    <label for="demo-entertainment">Entertainment (£)</label>
                     <input type="number" id="demo-entertainment" placeholder="150" step="25">
                 </div>
                 <div class="control-group">
-                    <label for="demo-savings">Target Savings ($)</label>
+                    <label for="demo-savings">Target Savings (£)</label>
                     <input type="number" id="demo-savings" placeholder="500" step="50">
                 </div>
             </div>
@@ -565,11 +565,11 @@
             <div class="results-display" id="demo-results">
                 <div class="result-item">
                     <span class="result-label">Total Expenses:</span>
-                    <span class="result-value" id="total-expenses-result">$0.00</span>
+                    <span class="result-value" id="total-expenses-result">£0.00</span>
                 </div>
                 <div class="result-item">
                     <span class="result-label">Remaining Budget:</span>
-                    <span class="result-value" id="remaining-budget-result">$0.00</span>
+                    <span class="result-value" id="remaining-budget-result">£0.00</span>
                 </div>
                 <div class="result-item">
                     <span class="result-label">Savings Rate:</span>
@@ -713,8 +713,8 @@
             const avgDaily = monthlyExpenses / daysInMonth;
 
             // Update statistics
-            document.getElementById('total-expenses-stat').textContent = `$${monthlyExpenses.toFixed(2)}`;
-            document.getElementById('avg-daily-stat').textContent = `$${avgDaily.toFixed(2)}`;
+            document.getElementById('total-expenses-stat').textContent = `£${monthlyExpenses.toFixed(2)}`;
+            document.getElementById('avg-daily-stat').textContent = `£${avgDaily.toFixed(2)}`;
 
             // Find top category
             const categoryTotals = {};
@@ -746,8 +746,8 @@
             const savingsRate = income > 0 ? ((remainingBudget) / income * 100) : 0;
 
             // Update results
-            document.getElementById('total-expenses-result').textContent = `$${totalExpenses.toFixed(2)}`;
-            document.getElementById('remaining-budget-result').textContent = `$${remainingBudget.toFixed(2)}`;
+            document.getElementById('total-expenses-result').textContent = `£${totalExpenses.toFixed(2)}`;
+            document.getElementById('remaining-budget-result').textContent = `£${remainingBudget.toFixed(2)}`;
             document.getElementById('remaining-budget-result').className = remainingBudget >= 0 ? 'result-value positive' : 'result-value negative';
             document.getElementById('savings-rate-result').textContent = `${savingsRate.toFixed(1)}%`;
 
@@ -863,7 +863,7 @@
             });
 
             document.querySelectorAll('.result-value').forEach(result => {
-                result.textContent = '$0.00';
+                result.textContent = '£0.00';
                 result.className = 'result-value';
             });
 
