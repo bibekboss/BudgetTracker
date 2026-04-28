@@ -866,7 +866,10 @@
                 const category = document.getElementById('category').value;
                 const date = document.getElementById('date').value;
 
-                if (!description || !amount || !date) return;
+                 if (!description || !amount || !date) {
+                    this.showAlert('Please enter a description, amount, and date before adding a transaction.', 'error');
+                    return;
+                }
 
                 const transaction = {
                     id: Date.now(),
@@ -882,7 +885,8 @@
                 this.saveToLocalStorage();
                 this.updateDisplay();
                 this.checkBudgetAlerts();
-
+                    this.showAlert(`${type === 'income' ? 'Income' : 'Expense'} added successfully!`, 'success');
+                
                 // Reset form
                 document.getElementById('transaction-form').reset();
                 this.setDefaultDate();
@@ -920,7 +924,8 @@
                 this.saveToLocalStorage();
                 this.updateDisplay();
                 this.checkBudgetAlerts();
-
+                 this.showAlert('Transaction updated successfully!', 'success');
+                
                 // Close modal
                 document.getElementById('edit-modal').style.display = 'none';
             }
